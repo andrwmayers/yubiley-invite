@@ -14,16 +14,16 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
-  <!-- Скрипт, который включает анимации только если они поддерживаются -->
   <script>document.documentElement.classList.add('js-enabled');</script>
 
+  <!-- Подключили шрифт Great Vibes для рукописного текста -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      color-scheme: light; /* Принудительно светлая тема */
+      color-scheme: light;
       --bg-color: #fbf8f3;
       --card-bg: #ffffff;
       --accent: #2c5e4f;
@@ -79,7 +79,7 @@
       font-size: 13px;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #b89358; /* Жесткий цвет */
+      color: #b89358;
       color: var(--gold);
       font-weight: 600;
       margin-bottom: 8px;
@@ -88,7 +88,7 @@
     .hero h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 38px;
-      color: #2c5e4f; /* Жесткий цвет */
+      color: #2c5e4f;
       color: var(--accent);
       margin-bottom: 24px;
       animation: fadeUp 0.8s ease-out 0.15s both;
@@ -102,19 +102,21 @@
       box-shadow: 0 8px 24px rgba(0,0,0,0.08);
       animation: scaleIn 1s ease-out 0.3s both;
     }
+    
+    /* --- Обновленный стиль для имени --- */
     .hero-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 30px;
-      font-weight: 700;
+      font-family: 'Great Vibes', cursive; /* Рукописный шрифт */
+      font-size: 52px; /* Увеличен размер для читаемости */
+      font-weight: 400; /* У этого шрифта нет жирного начертания */
       color: #2c5e4f;
       color: var(--accent);
-      margin-top: 18px;
-      letter-spacing: 0.5px;
+      margin-top: 15px;
+      line-height: 1.1;
+      letter-spacing: 1px;
       animation: fadeUp 0.8s ease-out 0.5s both;
     }
 
-    /* ---------- Reveal при прокрутке (защита от пропажи) ---------- */
-    /* По умолчанию все видно, скрываем только если JS сработал */
+    /* ---------- Reveal при прокрутке ---------- */
     .reveal {
       opacity: 1;
       transform: none;
@@ -173,14 +175,14 @@
     .location-title   { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #2c5e4f; color: var(--accent); margin-top: 20px; }
     .location-address { font-size: 16px; color: #666; color: var(--text-muted); margin: 6px 0 20px; font-weight: 500; }
 
-    /* ---------- Кнопки (исправлено для мобильных) ---------- */
+    /* ---------- Кнопки ---------- */
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 100%;
       padding: 16px 24px;
-      background-color: #2c5e4f; /* Жесткий фолбэк */
+      background-color: #2c5e4f;
       background: var(--accent);
       color: #ffffff;
       text-decoration: none;
@@ -199,7 +201,7 @@
     .btn:active { transform: scale(0.97); }
     
     .btn-gold {
-      background-color: #b89358; /* Жесткий фолбэк */
+      background-color: #b89358;
       background: var(--gold);
       animation: pulseGold 2.8s infinite ease-in-out;
     }
@@ -231,7 +233,6 @@
       font-weight: 600;
       margin-bottom: 6px;
     }
-    /* Фикс вылезания fieldset за экран */
     .form-group fieldset { border: 0; padding: 0; margin: 0; width: 100%; min-width: 0; }
     .form-legend { padding: 0; }
 
@@ -287,7 +288,6 @@
       margin-bottom: 8px;
     }
 
-    /* ---------- Отключение анимаций для слабых устройств ---------- */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -308,6 +308,8 @@
     <div class="hero-subtitle">Үбүлүөй дьоро киэһэтэ</div>
     <h1>Ыҥырыы сурук</h1>
     <img src="1.jpg" alt="Екатерина Сергеева" class="hero-photo">
+    
+    <!-- Текст имени с новым шрифтом -->
     <div class="hero-name">Екатерина Сергеева</div>
   </div>
 
@@ -383,7 +385,6 @@
 </div>
 
 <script>
-  /* ---------- Reveal с защитой от багов ---------- */
   (function initReveal() {
     const elements = document.querySelectorAll('.reveal');
     if (!elements.length) return;
@@ -439,7 +440,6 @@
     setTimeout(checkAll, 1200);
   })();
 
-  /* ---------- Отправка в WhatsApp ---------- */
   function sendToWhatsApp(event) {
     event.preventDefault();
 
@@ -461,7 +461,6 @@
 
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
     
-    // Более надежный способ открытия на мобильных
     const newWindow = window.open(url, '_blank');
     if (!newWindow || newWindow.closed || typeof newWindow.closed == 'undefined') {
         window.location.href = url;
