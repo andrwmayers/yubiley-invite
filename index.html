@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ыҥырыы сурук — 05.12.2026</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>Екатерина Сергеева — Ыҥырыы сурук (05.12.2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-color: #fbf8f3;
@@ -54,6 +56,14 @@
       border-radius: 180px 180px 20px 20px;
       border: 4px solid #fff;
       box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 18px;
+      letter-spacing: 0.5px;
     }
     .section {
       padding: 36px 24px;
@@ -117,7 +127,8 @@
   <div class="hero">
     <div class="hero-subtitle">Үбүлүөй дьоро киэһэтэ</div>
     <h1>Ыҥырыы сурук</h1>
-    <img src="1.jpg" alt="Хаартыска" class="hero-photo">
+    <img src="1.jpg" alt="Екатерина Сергеева" class="hero-photo">
+    <div class="hero-name">Екатерина Сергеева</div>
   </div>
 
   <div class="section invite-text">
@@ -137,15 +148,20 @@
     </div>
     <div class="location-title">Буолар сирэ</div>
     <div class="location-address">с. Кыйы, ул. Эртюкова, 4</div>
-    <a href="https://2gis.ru/search/%D0%BA%D1%8B%D0%B9%D1%8B%20%D1%8D%D1%80%D1%82%D1%8E%D0%BA%D0%BE%D0%B2%D0%B0%204/geo/70030076704511905/133.022678%2C62.119672?m=133.022652%2C62.119655%2F17.4" target="_blank" class="btn btn-gold">
-      📍 Картаҕа көрүү (2ГИС)
-    </a>
+    <a 
+  href="https://2gis.ru/search/с.%20Кыйы%2C%20ул.%20Эртюкова%2C%204" 
+  target="_blank" 
+  rel="noopener noreferrer" 
+  class="btn btn-gold"
+>
+  📍 Картаҕа көрүү (2ГИС)
+</a>
   </div>
 
   <div class="section">
     <div class="hero-subtitle">Кэрэ түгэннэр</div>
     <div class="gallery">
-      <img src="2.jpg" alt="Фото 2">
+      <img src="2.jpg" alt="Екатерина Сергеева — фото 2" loading="lazy">
       <img src="3.jpg" alt="Фото 3">
       <img src="4.jpg" alt="Фото 4" class="wide">
     </div>
@@ -158,13 +174,26 @@
     </p>
     <form id="rsvpForm" onsubmit="sendToWhatsApp(event)">
       <div class="form-group">
-        <label>Ааккыт (Имя) *</label>
-        <input type="text" id="guestName" placeholder="Холобур: Сардаана" required>
-      </div>
-      <div class="form-group">
-        <label>Араспаанньаҕыт (Фамилия) *</label>
-        <input type="text" id="guestSurname" placeholder="Холобур: Иванова" required>
-      </div>
+  <label for="guestName">Ааккыт (Имя) *</label>
+  <input 
+    type="text" 
+    id="guestName" 
+    name="guestName" 
+    placeholder="Холобур: Сардаана" 
+    required
+  >
+</div>
+
+<div class="form-group">
+  <label for="guestSurname">Араспаанньаҕыт (Фамилия) *</label>
+  <input 
+    type="text" 
+    id="guestSurname" 
+    name="guestSurname" 
+    placeholder="Холобур: Иванова" 
+    required
+  >
+</div>
       <div class="form-group">
         <label>Баар буолаҕыт дуо? *</label>
         <div class="radio-group">
@@ -178,7 +207,7 @@
       </div>
       <button type="submit" class="btn">Эппиэти ыытыы</button>
     </form>
-    <div style="font-size: 13px; font-weight: 600; color: var(--gold); margin-top: 14px;">03.12.26 диэри эппиэттэргитин күүтэбин</div>
+    <div style="font-size: 13px; font-weight: 600; color: var(--gold); margin-top: 14px;">03.12.2026 диэри эппиэттэргитин күүтэбин</div>
   </div>
 
   <div class="footer">
@@ -188,12 +217,20 @@
 <script>
   function sendToWhatsApp(e) {
     e.preventDefault();
+
     const name = document.getElementById('guestName').value.trim();
     const surname = document.getElementById('guestSurname').value.trim();
     const attend = document.querySelector('input[name="attend"]:checked').value;
-    const phone = "+79245954141"; // Манна бэйэҕит нүөмэргитин суруйуҥ
-    const text = `Үтүө күнүнэн! Ыҥырыы сурукка эппиэт:\nАатым: ${name} ${surname}\nСтатус: ${attend}`;
-    window.open(`https://wa.me/{phone}?text=${encodeURIComponent(text)}`, '_blank');
+    const phone = "79245954141";
+
+    const text =
+      `Үтүө күнүнэн! Ыҥырыы сурукка эппиэт:\n` +
+      `Аатым: ${name} ${surname}\n` +
+      `Статус: ${attend}`;
+
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 </script>
 </body>
