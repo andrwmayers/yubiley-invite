@@ -16,20 +16,45 @@
       --text-main: #2a2a2a;
       --text-muted: #666666;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Montserrat', sans-serif;
       background-color: var(--bg-color);
       color: var(--text-main);
       display: flex;
       justify-content: center;
+      overflow-x: hidden;
     }
+
     .container {
       max-width: 480px;
       width: 100%;
       background: var(--card-bg);
       box-shadow: 0 10px 40px rgba(0,0,0,0.06);
     }
+
+    /* ---------- Анимации ---------- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 4px 15px rgba(184, 147, 88, 0.25); }
+      50%      { box-shadow: 0 6px 24px rgba(184, 147, 88, 0.55); }
+    }
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.65; transform: scale(0.98); }
+      50%      { opacity: 1;    transform: scale(1.04); }
+    }
+
+    /* ---------- Hero ---------- */
     .hero {
       text-align: center;
       padding: 40px 20px 30px;
@@ -42,12 +67,14 @@
       color: var(--gold);
       font-weight: 600;
       margin-bottom: 8px;
+      animation: fadeUp 0.8s ease-out both;
     }
     .hero h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 38px;
       color: var(--accent);
       margin-bottom: 24px;
+      animation: fadeUp 0.8s ease-out 0.15s both;
     }
     .hero-photo {
       width: 100%;
@@ -56,6 +83,7 @@
       border-radius: 180px 180px 20px 20px;
       border: 4px solid #fff;
       box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      animation: scaleIn 1s ease-out 0.3s both;
     }
     .hero-name {
       font-family: 'Cormorant Garamond', serif;
@@ -64,13 +92,37 @@
       color: var(--accent);
       margin-top: 18px;
       letter-spacing: 0.5px;
+      animation: fadeUp 0.8s ease-out 0.5s both;
     }
+
+    /* ---------- Reveal при прокрутке ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition:
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Секции ---------- */
     .section {
       padding: 36px 24px;
       text-align: center;
       border-bottom: 1px solid #f0ebe1;
     }
-    .ornament { color: var(--gold); font-size: 22px; margin-bottom: 12px; letter-spacing: 6px; }
+    .ornament {
+      color: var(--gold);
+      font-size: 22px;
+      margin-bottom: 12px;
+      letter-spacing: 6px;
+      display: inline-block;
+      animation: shimmer 3s infinite ease-in-out;
+    }
     .invite-text p {
       font-family: 'Cormorant Garamond', serif;
       font-size: 24px;
@@ -78,18 +130,28 @@
       margin-bottom: 14px;
     }
     .highlight { color: var(--accent); font-weight: 700; }
+
+    /* ---------- Дата ---------- */
     .date-box {
       background: var(--bg-color);
       border: 1px solid #e6dec8;
       border-radius: 20px;
       padding: 24px 16px;
       margin: 16px 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .date-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(184, 147, 88, 0.15);
     }
     .date-number { font-family: 'Cormorant Garamond', serif; font-size: 54px; font-weight: 700; color: var(--accent); }
-    .date-month { font-size: 18px; text-transform: uppercase; letter-spacing: 2px; margin: 6px 0; font-weight: 600; }
-    .date-time { font-size: 15px; color: var(--gold); font-weight: 600; }
-    .location-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--accent); margin-top: 20px; }
+    .date-month  { font-size: 18px; text-transform: uppercase; letter-spacing: 2px; margin: 6px 0; font-weight: 600; }
+    .date-time   { font-size: 15px; color: var(--gold); font-weight: 600; }
+
+    .location-title   { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--accent); margin-top: 20px; }
     .location-address { font-size: 16px; color: var(--text-muted); margin: 6px 0 20px; font-weight: 500; }
+
+    /* ---------- Кнопки ---------- */
     .btn {
       display: inline-block;
       width: 100%;
@@ -102,24 +164,139 @@
       font-size: 15px;
       border: none;
       cursor: pointer;
+      font-family: inherit;
+      transition:
+        transform 0.2s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
     }
-    .btn-gold { background: var(--gold); }
-    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
-    .gallery img { width: 100%; height: 190px; object-fit: cover; border-radius: 14px; }
-    .gallery img.wide { grid-column: span 2; height: 220px; }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(44, 94, 79, 0.25);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:focus-visible {
+      outline: 3px solid rgba(184, 147, 88, 0.55);
+      outline-offset: 3px;
+    }
+    .btn-gold {
+      background: var(--gold);
+      animation: pulseGold 2.8s infinite ease-in-out;
+    }
+    .btn-gold:hover {
+      box-shadow: 0 6px 20px rgba(184, 147, 88, 0.45);
+    }
+
+    /* ---------- Галерея ---------- */
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .gallery img.wide {
+      grid-column: span 2;
+      height: 220px;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    /* ---------- Форма ---------- */
     .form-group { text-align: left; margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .form-group label,
+    .form-legend {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .form-group fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+    .form-legend { padding: 0; }
+
     .form-group input[type="text"] {
       width: 100%;
       padding: 12px 14px;
       border: 1px solid #dcd5c7;
       border-radius: 10px;
       font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .radio-group { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
-    .radio-option { display: flex; align-items: center; gap: 10px; background: var(--bg-color); padding: 12px; border-radius: 10px; font-size: 14px; }
-    .footer { padding: 36px 24px 48px; text-align: center; background: #eef4f1; }
-    .footer h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; color: var(--accent); margin-bottom: 8px; }
+    .form-group input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(44, 94, 79, 0.12);
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-color);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+    .radio-option:hover {
+      background: #f3ede0;
+      transform: translateY(-1px);
+    }
+    .radio-option input[type="radio"] {
+      accent-color: var(--accent);
+    }
+
+    .deadline {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-top: 14px;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      padding: 36px 24px 48px;
+      text-align: center;
+      background: #eef4f1;
+    }
+    .footer h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    /* ---------- Уважение к prefers-reduced-motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -131,7 +308,7 @@
     <div class="hero-name">Екатерина Сергеева</div>
   </div>
 
-  <div class="section invite-text">
+  <div class="section invite-text reveal">
     <div class="ornament">❖ ❖ ❖</div>
     <p>Истиҥник саныыр <span class="highlight">аймахтарбын</span>,<br>
     Чугас <span class="highlight">дьүөгэлэрбин</span>,<br>
@@ -139,7 +316,7 @@
     <p>Үөрүүбүн үллэстэр үбүлүөй дьоро киэһэтигэр ыҥырабын!</p>
   </div>
 
-  <div class="section">
+  <div class="section reveal">
     <div class="hero-subtitle">Буолар күнэ уонна сирэ</div>
     <div class="date-box">
       <div class="date-number">5</div>
@@ -148,54 +325,57 @@
     </div>
     <div class="location-title">Буолар сирэ</div>
     <div class="location-address">с. Кыйы, ул. Эртюкова, 4</div>
-    <a 
-  href="https://2gis.ru/search/с.%20Кыйы%2C%20ул.%20Эртюкова%2C%204" 
-  target="_blank" 
-  rel="noopener noreferrer" 
-  class="btn btn-gold"
->
-  📍 Картаҕа көрүү (2ГИС)
-</a>
+    <a
+      href="https://2gis.ru/search/%D1%81.%20%D0%9A%D1%8B%D0%B9%D1%8B%2C%20%D1%83%D0%BB.%20%D0%AD%D1%80%D1%82%D1%8E%D0%BA%D0%BE%D0%B2%D0%B0%2C%204"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-gold"
+    >
+      📍 Картаҕа көрүү (2ГИС)
+    </a>
   </div>
 
-  <div class="section">
+  <div class="section reveal">
     <div class="hero-subtitle">Кэрэ түгэннэр</div>
     <div class="gallery">
       <img src="2.jpg" alt="Екатерина Сергеева — фото 2" loading="lazy">
-      <img src="3.jpg" alt="Фото 3">
-      <img src="4.jpg" alt="Фото 4" class="wide">
+      <img src="3.jpg" alt="Екатерина Сергеева — фото 3" loading="lazy">
+      <img src="4.jpg" alt="Екатерина Сергеева — фото 4" class="wide" loading="lazy">
     </div>
   </div>
 
-  <div class="section">
+  <div class="section reveal">
     <div class="hero-subtitle">Ыалдьыт анкетата</div>
     <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
       Сөпкө ааҕарбыт туһугар хас биирдии дьиэ кэргэн чилиэнэ ыйытааны тус-туспа толороргутугар көрдөһөбүн.
     </p>
-    <form id="rsvpForm" onsubmit="sendToWhatsApp(event)">
+    <form id="rsvpForm" onsubmit="sendToWhatsApp(event)" novalidate>
       <div class="form-group">
-  <label for="guestName">Ааккыт (Имя) *</label>
-  <input 
-    type="text" 
-    id="guestName" 
-    name="guestName" 
-    placeholder="Холобур: Сардаана" 
-    required
-  >
-</div>
+        <label for="guestName">Ааккыт (Имя) *</label>
+        <input
+          type="text"
+          id="guestName"
+          name="guestName"
+          placeholder="Холобур: Сардаана"
+          autocomplete="given-name"
+          required
+        >
+      </div>
 
-<div class="form-group">
-  <label for="guestSurname">Араспаанньаҕыт (Фамилия) *</label>
-  <input 
-    type="text" 
-    id="guestSurname" 
-    name="guestSurname" 
-    placeholder="Холобур: Иванова" 
-    required
-  >
-</div>
       <div class="form-group">
-        <label>Баар буолаҕыт дуо? *</label>
+        <label for="guestSurname">Араспаанньаҕыт (Фамилия) *</label>
+        <input
+          type="text"
+          id="guestSurname"
+          name="guestSurname"
+          placeholder="Холобур: Иванова"
+          autocomplete="family-name"
+          required
+        >
+      </div>
+
+      <fieldset class="form-group">
+        <legend class="form-legend">Баар буолаҕыт дуо? *</legend>
         <div class="radio-group">
           <label class="radio-option">
             <input type="radio" name="attend" value="Кэлэбин" checked> Кэлэбин
@@ -204,24 +384,52 @@
             <input type="radio" name="attend" value="Хомойуох иһин кэлбэппин"> Хомойуох иһин кэлбэппин
           </label>
         </div>
-      </div>
+      </fieldset>
+
       <button type="submit" class="btn">Эппиэти ыытыы</button>
     </form>
-    <div style="font-size: 13px; font-weight: 600; color: var(--gold); margin-top: 14px;">03.12.2026 диэри эппиэттэргитин күүтэбин</div>
+    <div class="deadline">03.12.2026 диэри эппиэттэргитин күүтэбин</div>
   </div>
 
-  <div class="footer">
+  <div class="footer reveal">
     <h2>Барыгытын долгуйа күүтэбин!</h2>
   </div>
 </div>
+
 <script>
-  function sendToWhatsApp(e) {
-    e.preventDefault();
+  /* ---------- Плавное появление блоков при прокрутке ---------- */
+  (function initReveal() {
+    const elements = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach(el => el.classList.add('visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    elements.forEach(el => observer.observe(el));
+  })();
+
+  /* ---------- Отправка в WhatsApp ---------- */
+  function sendToWhatsApp(event) {
+    event.preventDefault();
+
+    const form = document.getElementById('rsvpForm');
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
 
     const name = document.getElementById('guestName').value.trim();
     const surname = document.getElementById('guestSurname').value.trim();
     const attend = document.querySelector('input[name="attend"]:checked').value;
-    const phone = "79245954141";
+    const phone = '79245954141';
 
     const text =
       `Үтүө күнүнэн! Ыҥырыы сурукка эппиэт:\n` +
@@ -229,7 +437,6 @@
       `Статус: ${attend}`;
 
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 </script>
