@@ -18,7 +18,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
 
     body {
       font-family: 'Montserrat', sans-serif;
@@ -26,7 +26,7 @@
       color: var(--text-main);
       display: flex;
       justify-content: center;
-      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .container {
@@ -102,7 +102,6 @@
       transition:
         opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: opacity, transform;
     }
     .reveal.visible {
       opacity: 1;
@@ -165,10 +164,7 @@
       border: none;
       cursor: pointer;
       font-family: inherit;
-      transition:
-        transform 0.2s ease,
-        background-color 0.3s ease,
-        box-shadow 0.3s ease;
+      transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease;
     }
     .btn:hover {
       transform: translateY(-2px);
@@ -202,10 +198,7 @@
       display: block;
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
     }
-    .gallery img.wide {
-      grid-column: span 2;
-      height: 220px;
-    }
+    .gallery img.wide { grid-column: span 2; height: 220px; }
     .gallery img:hover {
       transform: scale(1.05);
       box-shadow: 0 8px 20px rgba(0,0,0,0.12);
@@ -220,11 +213,7 @@
       font-weight: 600;
       margin-bottom: 6px;
     }
-    .form-group fieldset {
-      border: 0;
-      padding: 0;
-      margin: 0;
-    }
+    .form-group fieldset { border: 0; padding: 0; margin: 0; }
     .form-legend { padding: 0; }
 
     .form-group input[type="text"] {
@@ -242,12 +231,7 @@
       box-shadow: 0 0 0 3px rgba(44, 94, 79, 0.12);
     }
 
-    .radio-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 6px;
-    }
+    .radio-group { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
     .radio-option {
       display: flex;
       align-items: center;
@@ -263,9 +247,7 @@
       background: #f3ede0;
       transform: translateY(-1px);
     }
-    .radio-option input[type="radio"] {
-      accent-color: var(--accent);
-    }
+    .radio-option input[type="radio"] { accent-color: var(--accent); }
 
     .deadline {
       font-size: 13px;
@@ -296,6 +278,10 @@
         scroll-behavior: auto !important;
       }
       .reveal { opacity: 1; transform: none; }
+      .hero-subtitle, .hero h1, .hero-photo, .hero-name {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
   </style>
 </head>
@@ -330,9 +316,7 @@
       target="_blank"
       rel="noopener noreferrer"
       class="btn btn-gold"
-    >
-      📍 Картаҕа көрүү (2ГИС)
-    </a>
+    >📍 Картаҕа көрүү (2ГИС)</a>
   </div>
 
   <div class="section reveal">
@@ -352,28 +336,12 @@
     <form id="rsvpForm" onsubmit="sendToWhatsApp(event)" novalidate>
       <div class="form-group">
         <label for="guestName">Ааккыт (Имя) *</label>
-        <input
-          type="text"
-          id="guestName"
-          name="guestName"
-          placeholder="Холобур: Сардаана"
-          autocomplete="given-name"
-          required
-        >
+        <input type="text" id="guestName" name="guestName" placeholder="Холобур: Сардаана" autocomplete="given-name" required>
       </div>
-
       <div class="form-group">
         <label for="guestSurname">Араспаанньаҕыт (Фамилия) *</label>
-        <input
-          type="text"
-          id="guestSurname"
-          name="guestSurname"
-          placeholder="Холобур: Иванова"
-          autocomplete="family-name"
-          required
-        >
+        <input type="text" id="guestSurname" name="guestSurname" placeholder="Холобур: Иванова" autocomplete="family-name" required>
       </div>
-
       <fieldset class="form-group">
         <legend class="form-legend">Баар буолаҕыт дуо? *</legend>
         <div class="radio-group">
@@ -385,7 +353,6 @@
           </label>
         </div>
       </fieldset>
-
       <button type="submit" class="btn">Эппиэти ыытыы</button>
     </form>
     <div class="deadline">03.12.2026 диэри эппиэттэргитин күүтэбин</div>
@@ -397,26 +364,68 @@
 </div>
 
 <script>
-  /* ---------- Плавное появление блоков при прокрутке ---------- */
+  /* ---------- Reveal с тройной страховкой ---------- */
   (function initReveal() {
     const elements = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      elements.forEach(el => el.classList.add('visible'));
-      return;
-    }
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+    if (!elements.length) return;
+
+    const markVisible = (el) => el.classList.add('visible');
+
+    const isInViewport = (el) => {
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      // 0.92 — элемент начинает показываться, как только нижняя граница входит в экран
+      return rect.top < vh * 0.92 && rect.bottom > 0;
+    };
+
+    const checkAll = () => {
+      elements.forEach((el) => {
+        if (!el.classList.contains('visible') && isInViewport(el)) {
+          markVisible(el);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    };
 
-    elements.forEach(el => observer.observe(el));
+    // 1) Основной путь — IntersectionObserver
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            markVisible(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '0px' });
+
+      elements.forEach((el) => observer.observe(el));
+    } else {
+      // Совсем старый браузер — показываем сразу
+      elements.forEach(markVisible);
+      return;
+    }
+
+    // 2) Резервный путь — события scroll/resize/orientationchange
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        checkAll();
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('orientationchange', onScroll, { passive: true });
+
+    // 3) Мгновенная проверка при загрузке + страховка по таймеру
+    checkAll();
+    window.addEventListener('load', checkAll);
+    setTimeout(checkAll, 400);
+    setTimeout(checkAll, 1200);
   })();
 
-  /* ---------- Отправка в WhatsApp ---------- */
+  /* ---------- WhatsApp ---------- */
   function sendToWhatsApp(event) {
     event.preventDefault();
 
